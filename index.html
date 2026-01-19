@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <!-- HAMBURGER -->
+            <button class="hamburger" id="hamburger">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 6h18M3 12h18M3 18h18" />
+                </svg>
+            </button>
+
+            <img src="images/frt.png" alt="Admin Logo" class="logo">
+            <span class="title">Admin Panel</span>
+        </div>
+
+        <div class="topbar-right">
+           <!-- NOTIFICATION WRAPPER -->
+<div class="notification-wrapper">
+
+    <!-- NOTIFICATION BELL -->
+    <div class="notification" id="notificationToggle">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5"/>
+            <path d="M9 17a3 3 0 0 0 6 0"/>
+        </svg>
+        <span class="dot"></span>
+    </div>
+
+    <!-- DROPDOWN -->
+    <div class="notification-dropdown" id="notificationDropdown">
+
+        <div class="notification-header">Notifications</div>
+
+        <!-- Investment -->
+        <div class="notification-item">
+            <span class="icon invest">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2l8 4v6c0 5-3.5 9.7-8 10-4.5-.3-8-5-8-10V6l8-4z"/>
+                </svg>
+            </span>
+            <div>
+                <strong>Investment Successful</strong>
+                <p>You invested $5,000 in Real Estate Fund</p>
+                <small>2 minutes ago</small>
+            </div>
+        </div>
+
+        <!-- Withdrawal -->
+        <div class="notification-item">
+            <span class="icon withdraw">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/>
+                </svg>
+            </span>
+            <div>
+                <strong>Withdrawal Request</strong>
+                <p>$1,200 withdrawal is being processed</p>
+                <small>15 minutes ago</small>
+            </div>
+        </div>
+
+        <!-- System -->
+        <div class="notification-item">
+            <span class="icon system">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5z"/>
+                </svg>
+            </span>
+            <div>
+                <strong>System Update</strong>
+                <p>Security update completed successfully</p>
+                <small>1 hour ago</small>
+            </div>
+        </div>
+
+        <a href="#" class="notification-footer">View all notifications</a>
+    </div>
+
+</div>
+
+
+<!-- PROFILE WRAPPER -->
+<div class="profile-wrapper">
+
+    <!-- PROFILE AVATAR / TOGGLE -->
+    <div class="profile-img upload-trigger" id="profileToggle">
+        <span class="upload-placeholder">+</span>
+        <input type="file" id="uploadAvatar" accept="image/*">
+    </div>
+
+    <!-- DROPDOWN -->
+    <div class="profile-dropdown" id="profileDropdown">
+
+        <!-- PROFILE IMAGE PREVIEW -->
+        <div class="profile-avatar">
+            <img id="profilePreview" alt="Avatar">
+            <label for="uploadAvatar" class="upload-btn">Change Picture</label>
+        </div>
+
+        <!-- INFO -->
+        <div class="profile-header">
+            <strong>Admin User</strong>
+            <span>admin@investment.com</span>
+            <span>+1 (234) 274-5259</span>
+        </div>
+
+        <a href="#" class="profile-link">Update Password</a>
+        <a href="#" class="profile-link">Update Email</a>
+        <a href="#" class="profile-link">Update Phone Number</a>
+
+        <div class="profile-divider"></div>
+
+        <a href="#" class="profile-link logout">Logout</a>
+    </div>
+</div>
+
+
+    </header>
+
+    <!-- ================= LAYOUT ================= -->
+    <div class="admin-layout">
+
+        <!-- ================= SIDEBAR ================= -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="admin-info">
+                <div class="admin-icon">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="7" r="4" />
+                        <path d="M5.5 21a6.5 6.5 0 0 1 13 0" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="admin-title">Administrator</div>
+                    <div class="admin-subtitle">Admin Panel</div>
+                </div>
+            </div>
+
+            <!-- MENU -->
+            <nav class="sidebar-menu">
+
+                <a href="#" class="sidebar-link active" data-page="dashboard">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 13h8V3H3Zm10 8h8V11h-8ZM3 21h8v-6H3Zm10-10h8V3h-8Z" />
+                    </svg>
+                    Dashboard
+                </a>
+
+                <a href="#" class="sidebar-link" data-page="users">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M3 21a6 6 0 0 1 12 0" />
+                        <path d="M17 11a4 4 0 1 0-4-4" />
+                    </svg>
+                    User Management
+                </a>
+
+                <a href="#" class="sidebar-link" data-page="kyc">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2 3 6v6c0 5 4 9 9 10 5-1 9-5 9-10V6Z" />
+                        <path d="m9 12 2 2 4-4" />
+                    </svg>
+                    KYC Approvals
+                </a>
+
+                <a href="#" class="sidebar-link" data-page="giftcards">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="2" y="7" width="20" height="14" rx="2" />
+                        <path d="M2 11h20" />
+                    </svg>
+                    Gift Card Verification
+                </a>
+
+                <a href="#" class="sidebar-link" data-page="balance">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="2" y="5" width="20" height="14" rx="2" />
+                        <path d="M16 14h2" />
+                    </svg>
+                    Balance Editor
+                </a>
+
+                <a href="#" class="sidebar-link" data-page="transactions">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 10h11" />
+                        <path d="M14 8v4l7-4-7-4Z" />
+                    </svg>
+                    Transactions
+                </a>
+
+                <a href="#" class="sidebar-link" data-page="investments">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 3v18h18" />
+                        <path d="m7 14 4-4 3 3 5-5" />
+                    </svg>
+                    Investments
+                </a>
+
+                <a href="#" class="sidebar-link" data-page="profile">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="7" r="4" />
+                        <path d="M5.5 21a6.5 6.5 0 0 1 13 0" />
+                    </svg>
+                    Admin Profile
+                </a>
+
+                <a href="#" class="sidebar-link" data-page="settings">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06-2.12 2.12-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21h-3v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06-2.12-2.12.06-.06a1.65 1.65 0 0 0 .33-1.82A1.65 1.65 0 0 0 3 12.6H3v-3h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06L6.33 4.6l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3h3v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06 2.12 2.12-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.72 0 1.35.4 1.65 1Z" />
+                    </svg>
+                    Settings
+                </a>
+
+            </nav>
+        </aside>
+
+
+
+        <!-- ================= MAIN CONTENT ================= -->
+        <main class="main-content">
+
+            <!-- DASHBOARD PAGE -->
+            <div class="page" id="dashboard">
+                <!-- DASHBOARD HEADER -->
+                <div class="dashboard-header">
+                    <h1>Admin Dashboard</h1>
+                    <p>Welcome back! Here's what's happening today.</p>
+                </div>
+
+                <!-- STATS GRID -->
+                <div class="stats-grid">
+
+                    <!-- CARD -->
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon blue">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5Z" />
+                                </svg>
+                            </div>
+                            <span class="stat-change positive">+12.5%</span>
+                        </div>
+
+                        <div class="stat-value">2,847</div>
+                        <div class="stat-label">Total Users</div>
+                    </div>
+
+                    <!-- CARD -->
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon orange">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 2 3 6v6c0 5 3.8 9.7 9 10 5.2-.3 9-5 9-10V6Zm-1 14-4-4 1.4-1.4L11 13.2l4.6-4.6L17 10Z" />
+                                </svg>
+                            </div>
+                            <span class="stat-change positive">+5</span>
+                        </div>
+
+                        <div class="stat-value">23</div>
+                        <div class="stat-label">Pending KYC</div>
+                    </div>
+
+                    <!-- CARD -->
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon green">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M21 7H3V5h18Zm0 4H3v8h18Zm-6 4h4" />
+                                </svg>
+                            </div>
+                            <span class="stat-change positive">+8.3%</span>
+                        </div>
+
+                        <div class="stat-value">$1.2M</div>
+                        <div class="stat-label">Total Balance</div>
+                    </div>
+
+                    <!-- CARD -->
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon purple">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M3 17h3v-7H3Zm5 0h3V7H8Zm5 0h3v-4h-3Zm5 0h3V3h-3Z" />
+                                </svg>
+                            </div>
+                            <span class="stat-change positive">+15.2%</span>
+                        </div>
+
+                        <div class="stat-value">1,456</div>
+                        <div class="stat-label">Active Investments</div>
+                    </div>
+
+
+
+
+
+
+                </div>
+
+                <!-- ================= ACTIVITY SECTION ================= -->
+                <div class="dashboard-grid">
+
+                    <!-- RECENT ACTIVITIES -->
+                    <div class="card activities">
+                        <h3 class="card-title">Recent Activities</h3>
+
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 2 4 5v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V5Z" />
+                                    <path d="m9 12 2 2 4-4" />
+                                </svg>
+                            </div>
+                            <div class="activity-text">
+                                <strong>John Doe</strong>
+                                <span>Submitted KYC verification</span>
+                                <small>5 min ago</small>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <rect x="2" y="6" width="20" height="12" rx="2" />
+                                    <path d="M2 10h20" />
+                                </svg>
+                            </div>
+                            <div class="activity-text">
+                                <strong>Sarah Smith</strong>
+                                <span>Deposited $500 via gift card</span>
+                                <small>12 min ago</small>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 3v18" />
+                                    <path d="M5 12h14" />
+                                </svg>
+                            </div>
+                            <div class="activity-text">
+                                <strong>Mike Johnson</strong>
+                                <span>Requested withdrawal of $1,200</span>
+                                <small>25 min ago</small>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M3 3v18h18" />
+                                    <path d="m7 14 4-4 3 3 5-5" />
+                                </svg>
+                            </div>
+                            <div class="activity-text">
+                                <strong>Emma Wilson</strong>
+                                <span>Invested in Gold Plan</span>
+                                <small>1 hour ago</small>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <circle cx="12" cy="7" r="4" />
+                                    <path d="M5.5 21a6.5 6.5 0 0 1 13 0" />
+                                </svg>
+                            </div>
+                            <div class="activity-text">
+                                <strong>David Brown</strong>
+                                <span>Updated profile information</span>
+                                <small>2 hours ago</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN -->
+                    <div class="side-cards">
+
+                        <!-- PENDING ACTIONS -->
+                        <div class="card pending">
+                            <div class="pending-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 2 3 20h18Z" />
+                                    <path d="M12 9v4M12 17h.01" />
+                                </svg>
+                            </div>
+
+                            <h3>Pending Actions</h3>
+                            <p>You have items requiring attention</p>
+
+                            <ul>
+                                <li><span>KYC Approvals</span><strong>23</strong></li>
+                                <li><span>Gift Cards</span><strong>8</strong></li>
+                                <li><span>Withdrawals</span><strong>12</strong></li>
+                            </ul>
+                        </div>
+
+                        <!-- QUICK ACTIONS -->
+                        <div class="card quick-actions">
+                            <h3>Quick Actions</h3>
+
+                            <button>Approve KYC</button>
+                            <button>Verify Gift Cards</button>
+                            <button>Edit User Balance</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            <!-- OTHER PAGES -->
+            <div class="page" id="users" style="display:none;">
+                <h1>User Management</h1>
+                <p class="subtitle">Manage all registered users and their accounts</p>
+
+                <!-- Search & Filter -->
+                <div class="user-toolbar">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search by name, email, or user ID..." />
+                    </div>
+
+                    <select class="status-filter">
+                        <option>All Status</option>
+                        <option>Active</option>
+                        <option>Suspended</option>
+                        <option>Pending</option>
+                    </select>
+                </div>
+
+                <!-- Table -->
+                <div class="user-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>USER</th>
+                                <th>USER ID</th>
+                                <th>BALANCE</th>
+                                <th>STATUS</th>
+                                <th>KYC</th>
+                                <th>JOINED</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <!-- ACTIVE -->
+                            <tr data-status="active">
+                                <td class="user-info">
+                                    <img src="https://i.pravatar.cc/40?img=3">
+                                    <div>
+                                        <strong>John Doe</strong>
+                                        <span>john.doe@email.com</span>
+                                    </div>
+                                </td>
+                                <td>USR001</td>
+                                <td class="balance">$5420.50</td>
+                                <td><span class="badge active">Active</span></td>
+                                <td><span class="badge verified">Verified</span></td>
+                                <td>2024-01-10</td>
+                                <td><button class="btn suspend">Suspend</button></td>
+                            </tr>
+
+                            <!-- PENDING -->
+                            <tr data-status="pending">
+                                <td class="user-info">
+                                    <img src="https://i.pravatar.cc/40?img=5">
+                                    <div>
+                                        <strong>Sarah Smith</strong>
+                                        <span>sarah.smith@email.com</span>
+                                    </div>
+                                </td>
+                                <td>USR002</td>
+                                <td class="balance">$12850.75</td>
+                                <td><span class="badge pendings">Pending</span></td>
+                                <td><span class="badge pendings">Pending</span></td>
+                                <td>2024-01-12</td>
+                                <td><button class="btn suspend">Suspend</button></td>
+                            </tr>
+
+                            <!-- ACTIVE -->
+                            <tr data-status="active">
+                                <td class="user-info">
+                                    <img src="https://i.pravatar.cc/40?img=8">
+                                    <div>
+                                        <strong>Mike Johnson</strong>
+                                        <span>mike.j@email.com</span>
+                                    </div>
+                                </td>
+                                <td>USR003</td>
+                                <td class="balance">$8340.25</td>
+                                <td><span class="badge active">Active</span></td>
+                                <td><span class="badge verified">Verified</span></td>
+                                <td>2024-01-08</td>
+                                <td><button class="btn suspend">Suspend</button></td>
+                            </tr>
+
+                            <!-- SUSPENDED -->
+                            <tr data-status="suspended">
+                                <td class="user-info">
+                                    <img src="https://i.pravatar.cc/40?img=10">
+                                    <div>
+                                        <strong>Emma Wilson</strong>
+                                        <span>emma.w@email.com</span>
+                                    </div>
+                                </td>
+                                <td>USR004</td>
+                                <td class="balance">$15670.00</td>
+                                <td><span class="badge suspended">Suspended</span></td>
+                                <td><span class="badge rejected">Rejected</span></td>
+                                <td>2024-01-05</td>
+                                <td><button class="btn activate">Activate</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+
+            <!-- KYC VERIFICATION -->
+
+            <div class="page" id="kyc" style="display:none;">
+                <h1>KYC Approvals</h1>
+                <p class="subtitle">Review and approve user identity verifications</p>
+
+                <!-- Header Right Badge -->
+                <div class="kyc-header">
+                    <span class="pending-count">3 Pending</span>
+                </div>
+
+                <!-- Table Wrapper -->
+                <div class="kyc-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>USER ID</th>
+                                <th>NAME</th>
+                                <th>EMAIL</th>
+                                <th>TYPE</th>
+                                <th>SUBMITTED</th>
+                                <th>STATUS</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td><strong>USR001</strong></td>
+                                <td>John Doe</td>
+                                <td>john.doe@email.com</td>
+                                <td><span class="type bvn">BVN</span></td>
+                                <td>2024-01-15 10:30 AM</td>
+                                <td><span class="status pending">Pending</span></td>
+                                <td>
+                                    <a href="#" class="action-link view-kyc" data-userid="USR001"
+                                        data-username="John Doe" data-email="john.doe@email.com" data-type="BVN"
+                                        data-bvn="12345678901" data-fullname="John Michael Doe" data-dob="1990-05-15"
+                                        data-phone="+234 800 123 4567" data-submitted="2024-01-15 10:30 AM">
+                                        View Details
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td><strong>USR002</strong></td>
+                                <td>Sarah Smith</td>
+                                <td>sarah.smith@email.com</td>
+                                <td><span class="type nin">NIN</span></td>
+                                <td>2024-01-15 11:45 AM</td>
+                                <td><span class="status pending">Pending</span></td>
+                                <td>
+                                    <a href="#" class="action-link view-kyc" data-userid="USR002"
+                                        data-username="Sarah Smith" data-email="sarah.smith@email.com" data-type="NIN"
+                                        data-bvn="2u334428828" data-fullname="Sarah Smith" data-dob="1992-03-22"
+                                        data-phone="+234 801 987 6543" data-submitted="2024-01-15 11:45 AM">
+                                        View Details
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td><strong>USR003</strong></td>
+                                <td>Mike Johnson</td>
+                                <td>mike.j@email.com</td>
+                                <td><span class="type bvn">BVN</span></td>
+                                <td>2024-01-15 02:15 PM</td>
+                                <td><span class="status pending">Pending</span></td>
+                                <td>
+                                    <a href="#" class="action-link view-kyc" data-userid="USR003"
+                                        data-username="Mike Johnson" data-email="mike.j@email.com" data-type="BVN"
+                                        data-bvn="98765432109" data-fullname="Mike Andrew Johnson" data-dob="1988-09-10"
+                                        data-phone="+234 809 555 1122" data-submitted="2024-01-15 02:15 PM">
+                                        View Details
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ================= MODAL ================= -->
+            <div class="kyc-modal-overlay" id="kycModal">
+                <div class="kyc-modal">
+                    <div class="kyc-modal-header">
+                        <h2>KYC Verification Details</h2>
+                        <span class="close-modal">&times;</span>
+                    </div>
+
+                    <div class="kyc-modal-body">
+                        <div class="kyc-grid">
+                            <div><label>User ID</label>
+                                <p id="m-userid"></p>
+                            </div>
+                            <div><label>Username</label>
+                                <p id="m-username"></p>
+                            </div>
+                            <div><label>Email</label>
+                                <p id="m-email"></p>
+                            </div>
+                            <div><label>Verification Type</label>
+                                <p id="m-type"></p>
+                            </div>
+                            <div><label>BVN Number</label>
+                                <p id="m-bvn"></p>
+                            </div>
+                            <div><label>Full Name</label>
+                                <p id="m-fullname"></p>
+                            </div>
+                            <div><label>Date of Birth</label>
+                                <p id="m-dob"></p>
+                            </div>
+                            <div><label>Phone Number</label>
+                                <p id="m-phone"></p>
+                            </div>
+                            <div><label>Submitted At</label>
+                                <p id="m-submitted"></p>
+                            </div>
+                            <div>
+                                <label>Current Status</label>
+                                <span class="status pending">Pending</span>
+                            </div>
+                        </div>
+
+                        <div class="kyc-actions">
+                            <button class="btn-approve">✔ Approve KYC</button>
+                            <button class="btn-reject">✖ Reject KYC</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            <!--GIFT CARD  -->
+
+            <div class="page" id="giftcards" style="display:none;">
+
+                <div class="giftcard-header">
+                    <div>
+                        <h1>Gift Card Verification</h1>
+                        <p>Review and verify user gift card submissions</p>
+                    </div>
+                    <span class="giftcard-badge">3 Pending</span>
+                </div>
+
+                <div class="giftcard-grid">
+
+                    <!-- CARD 1 -->
+                    <div class="giftcard-card">
+                        <div class="giftcard-image empty">
+                            <span>Image Not Available</span>
+                            <span class="status-badge">Pending</span>
+                        </div>
+
+                        <div class="giftcard-body">
+                            <h3>Amazon Gift Card</h3>
+                            <p class="user-name">John Doe</p>
+
+                            <div class="giftcard-info">
+                                <span>Amount:</span><strong>$100</strong>
+                            </div>
+                            <div class="giftcard-info">
+                                <span>User ID:</span><strong>USR001</strong>
+                            </div>
+                            <div class="giftcard-info small">
+                                Submitted: 2024-01-15 10:30 AM
+                            </div>
+
+                            <button class="giftcard-btn" onclick="openGiftCardModal(
+                        'USR001',
+                        'John Doe',
+                        'john.doe@email.com',
+                        'Amazon Gift Card',
+                        'AMZN-1234-5678-9012',
+                        '3456',
+                        '$100',
+                        '2024-01-15 10:30 AM',
+                        'https://via.placeholder.com/420x260'
+                    )">
+                                View Full Details
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- CARD 2 -->
+                    <div class="giftcard-card">
+                        <div class="giftcard-image">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="">
+                            <span class="status-badge">Pending</span>
+                        </div>
+
+                        <div class="giftcard-body">
+                            <h3>iTunes Gift Card</h3>
+                            <p class="user-name">Sarah Smith</p>
+
+                            <div class="giftcard-info">
+                                <span>Amount:</span><strong>$50</strong>
+                            </div>
+                            <div class="giftcard-info">
+                                <span>User ID:</span><strong>USR002</strong>
+                            </div>
+                            <div class="giftcard-info small">
+                                Submitted: 2024-01-15 11:45 AM
+                            </div>
+
+                            <button class="giftcard-btn" onclick="openGiftCardModal(
+                        'USR002',
+                        'Sarah Smith',
+                        'sarah@email.com',
+                        'iTunes Gift Card',
+                        'ITUN-5678-9012',
+                        '9821',
+                        '$50',
+                        '2024-01-15 11:45 AM',
+                        'https://via.placeholder.com/420x260'
+                    )">
+                                View Full Details
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- CARD 3 -->
+                    <div class="giftcard-card">
+                        <div class="giftcard-image">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Google_Play_Arrow_logo.svg"
+                                alt="">
+                            <span class="status-badge">Pending</span>
+                        </div>
+
+                        <div class="giftcard-body">
+                            <h3>Google Play Gift Card</h3>
+                            <p class="user-name">Mike Johnson</p>
+
+                            <div class="giftcard-info">
+                                <span>Amount:</span><strong>$75</strong>
+                            </div>
+                            <div class="giftcard-info">
+                                <span>User ID:</span><strong>USR003</strong>
+                            </div>
+                            <div class="giftcard-info small">
+                                Submitted: 2024-01-15 02:15 PM
+                            </div>
+
+                            <button class="giftcard-btn" onclick="openGiftCardModal(
+                        'USR003',
+                        'Mike Johnson',
+                        'mike@email.com',
+                        'Google Play Gift Card',
+                        'GPLY-3456-7821',
+                        '1122',
+                        '$75',
+                        '2024-01-15 02:15 PM',
+                        'https://via.placeholder.com/420x260'
+                    )">
+                                View Full Details
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ================= MODAL ================= -->
+            <div class="giftcard-modal" id="giftcardModal">
+                <div class="giftcard-modal-content">
+
+                    <div class="modal-header">
+                        <h2>Gift Card Details</h2>
+                        <span class="close-modal" onclick="closeGiftCardModal()">×</span>
+                    </div>
+
+                    <div class="modal-body">
+
+                        <div class="modal-details">
+                            <div class="detail"><span>User ID</span><br><strong id="mUserId"></strong></div>
+                            <div class="detail"><span>Username</span><br><strong id="mUsername"></strong></div>
+                            <div class="detail"><span>Email</span><br><strong id="mEmail"></strong></div>
+                            <div class="detail"><span>Card Type</span><br><strong id="mCardType"></strong></div>
+                            <div class="detail"><span>Card Number</span><br><strong id="mCardNumber"></strong></div>
+                            <div class="detail"><span>PIN</span><br><strong id="mPin"></strong></div>
+                            <div class="detail"><span>Amount</span><br><strong id="mAmount"></strong></div>
+                            <div class="detail"><span>Submitted At</span><br><strong id="mSubmitted"></strong></div>
+                            <div class="detail">
+                                <span>Current Status</span>
+                                <span class="status pending">Pending</span>
+                            </div>
+                        </div>
+
+                        <div class="modal-image">
+                            <img id="mImage" src="" alt="">
+                        </div>
+
+                    </div>
+
+                    <div class="modal-actions">
+                        <button class="approve-btn">✔ Approve & Credit Account</button>
+                        <button class="reject-btn">✖ Reject Card</button>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- BALANCE EDITOR -->
+            <div class="page" id="balance" style="display:none;">
+
+                <div class="balance-header">
+                    <h1>Balance Editor</h1>
+                    <p>Manage and edit user account balances</p>
+                </div>
+
+                <!-- SEARCH -->
+                <div class="balance-search">
+                    <input type="text" placeholder="Search by name, email, or user ID...">
+                </div>
+
+                <!-- USER GRID -->
+                <div class="balance-grid">
+
+                    <!-- CARD 1 -->
+                    <div class="balance-card">
+                        <div class="user-top">
+                            <img src="https://i.pravatar.cc/150?img=12" class="avatar">
+                            <div>
+                                <h3>John Doe</h3>
+                                <span class="userid">USR001</span>
+                            </div>
+                        </div>
+
+                        <div class="user-info">
+                            <span>Email</span>
+                            <p>john.doe@email.com</p>
+                        </div>
+
+                        <div class="balance-info">
+                            <span>Current Balance</span>
+                            <h2>$5420.50</h2>
+                        </div>
+
+                        <button class="edit-btn">✎ Edit Balance</button>
+                    </div>
+
+                    <!-- CARD 2 -->
+                    <div class="balance-card">
+                        <div class="user-top">
+                            <img src="https://i.pravatar.cc/150?img=32" class="avatar">
+                            <div>
+                                <h3>Sarah Smith</h3>
+                                <span class="userid">USR002</span>
+                            </div>
+                        </div>
+
+                        <div class="user-info">
+                            <span>Email</span>
+                            <p>sarah.smith@email.com</p>
+                        </div>
+
+                        <div class="balance-info">
+                            <span>Current Balance</span>
+                            <h2>$12850.75</h2>
+                        </div>
+
+                        <button class="edit-btn">✎ Edit Balance</button>
+                    </div>
+
+                    <!-- CARD 3 -->
+                    <div class="balance-card">
+                        <div class="user-top">
+                            <img src="https://i.pravatar.cc/150?img=56" class="avatar">
+                            <div>
+                                <h3>Mike Johnson</h3>
+                                <span class="userid">USR003</span>
+                            </div>
+                        </div>
+
+                        <div class="user-info">
+                            <span>Email</span>
+                            <p>mike.j@email.com</p>
+                        </div>
+
+                        <div class="balance-info">
+                            <span>Current Balance</span>
+                            <h2>$8340.25</h2>
+                        </div>
+
+                        <button class="edit-btn">✎ Edit Balance</button>
+                    </div>
+
+                    <!-- CARD 4 -->
+                    <div class="balance-card">
+                        <div class="user-top">
+                            <img src="https://i.pravatar.cc/150?img=47" class="avatar">
+                            <div>
+                                <h3>Emma Wilson</h3>
+                                <span class="userid">USR004</span>
+                            </div>
+                        </div>
+
+                        <div class="user-info">
+                            <span>Email</span>
+                            <p>emma.w@email.com</p>
+                        </div>
+
+                        <div class="balance-info">
+                            <span>Current Balance</span>
+                            <h2>$15670.00</h2>
+                        </div>
+
+                        <button class="edit-btn">✎ Edit Balance</button>
+                    </div>
+
+                </div>
+
+                <!-- BALANCE MODAL -->
+                <div class="modal-overlay" id="balanceModal">
+                    <div class="modal">
+                        <button class="close-modal" onclick="closeModal()">×</button>
+                        <h2>Edit Balance</h2>
+
+                        <div class="modal-user">
+                            <img id="mAvatar" src="" class="avatar">
+                            <div>
+                                <h3 id="mName"></h3>
+                                <span id="mUserID"></span>
+                            </div>
+                        </div>
+
+                        <p class="label">Current Balance</p>
+                        <h2 id="mBalance" class="current-balance"></h2>
+
+                        <p class="label">Action Type</p>
+                        <div class="action-buttons">
+                            <button class="action active" onclick="selectAction(event,'add')">Add</button>
+                            <button class="action" onclick="selectAction(event,'subtract')">Subtract</button>
+                            <button class="action" onclick="selectAction(event,'set')">Set</button>
+                        </div>
+
+                        <div class="input-section">
+                            <input type="number" id="mAmount" placeholder="Enter amount...">
+                        </div>
+
+                        <button class="update-btn" onclick="updateBalance()">Update Balance</button>
+                    </div>
+                </div>
+
+
+            </div>
+
+
+
+            <!-- Transactions -->
+            <div class="page" id="transactions" style="display:none;">
+                <div class="tx-header">
+                    <h1>Transaction Monitor</h1>
+                    <p>Monitor all platform transactions in real-time</p>
+                </div>
+
+                <!-- SUMMARY CARDS -->
+                <div class="tx-cards">
+
+                    <div class="tx-cards">
+                        <div class="tx-card">
+                            <div class="icon blue">
+                                <!-- Deposit Icon: Up arrow into wallet -->
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 3v12"></path>
+                                    <path d="M9 12l3-3 3 3"></path>
+                                    <path d="M21 21H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"></path>
+                                </svg>
+                            </div>
+                            <h2>$350</h2>
+                            <p>Total Deposits</p>
+                        </div>
+
+                        <div class="tx-card">
+                            <div class="icon red">
+                                <!-- Withdrawal Icon: Down arrow from wallet -->
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 21V9"></path>
+                                    <path d="M15 12l-3 3-3-3"></path>
+                                    <path d="M3 3h18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9"></path>
+                                </svg>
+                            </div>
+                            <h2>$1,300</h2>
+                            <p>Total Withdrawals</p>
+                        </div>
+
+                        <div class="tx-card">
+                            <div class="icon purple">
+                                <!-- Investment Icon: Bar chart -->
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M6 20V10"></path>
+                                    <path d="M12 20V4"></path>
+                                    <path d="M18 20v-6"></path>
+                                    <path d="M3 20h18"></path>
+                                </svg>
+                            </div>
+                            <h2>$1,000</h2>
+                            <p>Investments</p>
+                        </div>
+
+                        <div class="tx-card">
+                            <div class="icon orange">
+                                <!-- Pending Icon: Clock -->
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <path d="M12 6v6l4 2"></path>
+                                </svg>
+                            </div>
+                            <h2>2</h2>
+                            <p>Pending</p>
+                        </div>
+                    </div>
+
+
+                </div>
+
+                <!-- TABLE -->
+                <div class="tx-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>TRANSACTION ID</th>
+                                <th>USER</th>
+                                <th>TYPE</th>
+                                <th>METHOD</th>
+                                <th>AMOUNT</th>
+                                <th>STATUS</th>
+                                <th>DATE</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>TXN001</td>
+                                <td>John Doe</td>
+                                <td><span class="tag deposit">Deposit</span></td>
+                                <td>Gift Card</td>
+                                <td>$100</td>
+                                <td><span class="status success">Completed</span></td>
+                                <td>2024-01-15 10:30 AM</td>
+                            </tr>
+
+                            <tr>
+                                <td>TXN002</td>
+                                <td>Sarah Smith</td>
+                                <td><span class="tag withdrawal">Withdrawal</span></td>
+                                <td>Bank Transfer</td>
+                                <td>$500</td>
+                                <td><span class="status pending">Pending</span></td>
+                                <td>2024-01-15 11:45 AM</td>
+                            </tr>
+
+                            <tr>
+                                <td>TXN003</td>
+                                <td>Mike Johnson</td>
+                                <td><span class="tag invest">Investment</span></td>
+                                <td>Balance</td>
+                                <td>$1,000</td>
+                                <td><span class="status success">Completed</span></td>
+                                <td>2024-01-15 02:15 PM</td>
+                            </tr>
+
+                            <tr>
+                                <td>TXN004</td>
+                                <td>Emma Wilson</td>
+                                <td><span class="tag deposit">Deposit</span></td>
+                                <td>Crypto</td>
+                                <td>$250</td>
+                                <td><span class="status success">Completed</span></td>
+                                <td>2024-01-15 03:30 PM</td>
+                            </tr>
+
+                            <tr>
+                                <td>TXN005</td>
+                                <td>David Brown</td>
+                                <td><span class="tag withdrawal">Withdrawal</span></td>
+                                <td>Crypto</td>
+                                <td>$800</td>
+                                <td><span class="status processings">Processing</span></td>
+                                <td>2024-01-15 04:20 PM</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+
+
+
+            <div class="page" id="investments" style="display:none;">
+                <h1>Investments</h1>
+
+                <!-- Investment Summary Cards -->
+                <div class="tx-cards invest-cards">
+                    <div class="tx-card invest-card">
+                        <div class="icon blue">
+                            <!-- Total Invested Icon -->
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 20V10"></path>
+                                <path d="M12 20V4"></path>
+                                <path d="M18 20v-6"></path>
+                                <path d="M3 20h18"></path>
+                            </svg>
+                        </div>
+                        <h2>$48,000</h2>
+                        <p>Total Invested</p>
+                    </div>
+
+                    <div class="tx-card invest-card">
+                        <div class="icon blue">
+                            <!-- Active Investments Icon -->
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M9 12l2 2 4-4"></path>
+                            </svg>
+                        </div>
+                        <h2>4</h2>
+                        <p>Active Investments</p>
+                    </div>
+
+                    <div class="tx-card invest-card">
+                        <div class="icon blue">
+                            <!-- Expected Returns Icon -->
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 6v6l4 2"></path>
+                            </svg>
+                        </div>
+                        <h2>$14,520</h2>
+                        <p>Expected Returns</p>
+                    </div>
+
+                    <div class="tx-card invest-card">
+                        <div class="icon blue">
+                            <!-- Avg ROI Icon -->
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="6" cy="6" r="2"></circle>
+                                <circle cx="18" cy="18" r="2"></circle>
+                                <path d="M19 5L5 19"></path>
+                            </svg>
+                        </div>
+                        <h2>28.5%</h2>
+                        <p>Avg ROI</p>
+                    </div>
+                </div>
+
+                <!-- Investment Table -->
+                <div class="tx-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>INVESTMENT ID</th>
+                                <th>USER</th>
+                                <th>PLAN</th>
+                                <th>AMOUNT</th>
+                                <th>ROI</th>
+                                <th>DURATION</th>
+                                <th>STATUS</th>
+                                <th>END DATE</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>INV001</td>
+                                <td>John Doe</td>
+                                <td>Gold Plan</td>
+                                <td>$5,000</td>
+                                <td class="success">25%</td>
+                                <td>6 months</td>
+                                <td class="status success">Active</td>
+                                <td>2024-07-10</td>
+                            </tr>
+                            <tr>
+                                <td>INV002</td>
+                                <td>Sarah Smith</td>
+                                <td>Platinum Plan</td>
+                                <td>$15,000</td>
+                                <td class="success">35%</td>
+                                <td>12 months</td>
+                                <td class="status success">Active</td>
+                                <td>2025-01-05</td>
+                            </tr>
+                            <tr>
+                                <td>INV003</td>
+                                <td>Mike Johnson</td>
+                                <td>Silver Plan</td>
+                                <td>$2,000</td>
+                                <td class="success">18%</td>
+                                <td>3 months</td>
+                                <td class="status success">Active</td>
+                                <td>2024-04-12</td>
+                            </tr>
+                            <tr>
+                                <td>INV004</td>
+                                <td>Emma Wilson</td>
+                                <td>Diamond Plan</td>
+                                <td>$25,000</td>
+                                <td class="success">45%</td>
+                                <td>12 months</td>
+                                <td class="status success">Active</td>
+                                <td>2025-01-08</td>
+                            </tr>
+                            <tr>
+                                <td>INV005</td>
+                                <td>David Brown</td>
+                                <td>Bronze Plan</td>
+                                <td>$1,000</td>
+                                <td class="pendings">12%</td>
+                                <td>1 month</td>
+                                <td class="status pendings">Completed</td>
+                                <td>2024-01-15</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+
+
+            <div id="profile" class="page" style="display:none;">
+                <h1 class="page-title">Admin Profile</h1>
+                <p class="page-subtitle">Manage your administrator profile information</p>
+
+                <div class="profile-grid">
+
+                    <!-- LEFT PROFILE CARD -->
+                    <div class="profile-card">
+                        <div class="avatar-wrapper">
+                            <div class="avatar-ring">
+                                <img id="profileImage" src="https://via.placeholder.com/160" alt="Admin">
+                            </div>
+
+                            <label class="upload-btn">
+                                <input type="file" id="imageUpload" accept="image/*">
+                                <!-- camera icon -->
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M9 3l1.5 2H14l1.5-2H19a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h4zm3 5a5 5 0 100 10 5 5 0 000-10z" />
+                                </svg>
+                            </label>
+                        </div>
+
+                        <h2>Admin User</h2>
+                        <span class="role">Super Administrator</span>
+
+                        <ul class="contact-info">
+                            <li>
+                                <!-- email -->
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M4 4h16v16H4V4zm8 7l8-5H4l8 5zm0 2l-8-5v10h16V8l-8 5z" />
+                                </svg>
+                                admin@investment.com
+                            </li>
+
+                            <li>
+                                <!-- phone -->
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.24c1.1.36 2.3.56 3.6.56a1 1 0 011 1V20a1 1 0 01-1 1C10.1 21 3 13.9 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.3.2 2.5.56 3.6a1 1 0 01-.24 1L6.6 10.8z" />
+                                </svg>
+                                +1 (234) 274-5259
+                            </li>
+
+                            <li>
+                                <!-- location -->
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7z" />
+                                </svg>
+                                New York, USA
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- RIGHT DETAILS CARD -->
+                    <div class="details-card">
+                        <div class="details-header">
+                            <h3>Profile Information</h3>
+                            <button class="edit-btns">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" width="24" height="24">
+                                    <path fill="white"
+                                        d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 000-1.41L18.37 3.3a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.82-1.84z" />
+                                </svg>
+                                Edit Profile
+                            </button>
+
+                        </div>
+
+                        <div class="form-grid">
+                            <div>
+                                <label>Full Name</label>
+                                <input type="text" value="Admin User">
+                            </div>
+
+                            <div>
+                                <label>Email Address</label>
+                                <input type="email" value="admin@investment.com">
+                            </div>
+
+                            <div>
+                                <label>Phone Number</label>
+                                <input type="text" value="+1 (234) 274-5259">
+                            </div>
+
+                            <div>
+                                <label>Role</label>
+                                <input type="text" value="Super Administrator">
+                            </div>
+
+                            <div>
+                                <label>Department</label>
+                                <input type="text" value="Management">
+                            </div>
+
+                            <div>
+                                <label>Location</label>
+                                <input type="text" value="New York, USA">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- SECURITY -->
+                <div class="security-card">
+                    <h3>Security Settings</h3>
+
+                    <div class="security-item">
+                        <div>
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 2l8 4v6c0 5-3.5 9.7-8 10-4.5-.3-8-5-8-10V6l8-4z" />
+                            </svg>
+                            Change Password
+                        </div>
+                        <span>›</span>
+                    </div>
+
+                    <div class="security-item">
+                        <div>
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 1l9 4v6c0 5.5-3.8 10.7-9 11-5.2-.3-9-5.5-9-11V5l9-4z" />
+                            </svg>
+                            Two-Factor Authentication
+                        </div>
+                        <span>›</span>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            <div class="page" id="settings" style="display:none;">
+                <h1 class="settings-heading">Settings</h1>
+                <p class="settings-subtitle">Manage your admin dashboard preferences</p>
+
+                <div class="settings-container">
+
+                    <!-- Appearance -->
+                    <div class="settings-card">
+                        <h3>Appearance</h3>
+                        <div class="settings-item">
+                            <div class="settings-text">
+                                <strong>Dark Mode</strong>
+                                <span>Toggle dark mode theme</span>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Notifications -->
+                    <div class="settings-card">
+                        <h3>Notifications</h3>
+
+                        <div class="settings-item">
+                            <div class="settings-text">
+                                <strong>Email Notifications</strong>
+                                <span>Receive email updates</span>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <br>
+
+                        <div class="settings-item">
+                            <div class="settings-text">
+                                <strong>Push Notifications</strong>
+                                <span>Browser notifications</span>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- System -->
+                    <div class="settings-card">
+                        <h3>System</h3>
+
+                        <button class="system-row">
+                            <span>
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5z" />
+                                </svg>
+                                Backup Data
+                            </span>
+                            <svg class="arrow" viewBox="0 0 24 24">
+                                <path d="M9 6l6 6-6 6" />
+                            </svg>
+                        </button>
+
+                        <button class="system-row">
+                            <span>
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                    <path d="M14 2v6h6" />
+                                    <path d="M12 11v6" />
+                                    <path d="M9 14l3 3 3-3" />
+                                </svg>
+                                Export Reports
+                            </span>
+                            <svg class="arrow" viewBox="0 0 24 24">
+                                <path d="M9 6l6 6-6 6" />
+                            </svg>
+                        </button>
+
+
+                        <button class="system-row">
+                            <span>
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 8v4l3 3M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" />
+                                </svg>
+                                Activity Logs
+                            </span>
+                            <svg class="arrow" viewBox="0 0 24 24">
+                                <path d="M9 6l6 6-6 6" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Danger Zone -->
+                    <div class="settings-card danger-zone">
+                        <h3>Danger Zone</h3>
+
+                        <button class="danger-row">
+                            <span>
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M3 6h18M8 6v14m8-14v14" />
+                                </svg>
+                                Clear All Data
+                            </span>
+                            <svg class="arrow" viewBox="0 0 24 24">
+                                <path d="M9 6l6 6-6 6" />
+                            </svg>
+                        </button>
+
+                        <button class="danger-row">
+                            <span>
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 5v4m0 6v4M5 12h14" />
+                                </svg>
+                                Reset Settings
+                            </span>
+                            <svg class="arrow" viewBox="0 0 24 24">
+                                <path d="M9 6l6 6-6 6" />
+                            </svg>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+
+
+
+        </main>
+    </div>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script>
+        const links = document.querySelectorAll(".sidebar-link");
+        const pages = document.querySelectorAll(".page");
+        const sidebar = document.getElementById("sidebar");
+        const hamburger = document.getElementById("hamburger");
+
+        function showPage(pageId) {
+            pages.forEach(p => p.style.display = "none");
+            document.getElementById(pageId).style.display = "block";
+
+            links.forEach(l => l.classList.remove("active"));
+            document.querySelector(`[data-page="${pageId}"]`).classList.add("active");
+
+            if (window.innerWidth <= 900) {
+                sidebar.classList.remove("open");
+            }
+        }
+
+        links.forEach(link => {
+            link.addEventListener("click", e => {
+                e.preventDefault();
+                showPage(link.dataset.page);
+            });
+        });
+
+        // HAMBURGER FUNCTION: DESKTOP + MOBILE
+        hamburger.addEventListener("click", () => {
+            if (window.innerWidth <= 900) {
+                sidebar.classList.toggle("open"); // mobile
+            } else {
+                sidebar.classList.toggle("collapsed"); // desktop
+                if (sidebar.classList.contains("collapsed")) {
+                    sidebar.style.marginLeft = "-260px";
+                } else {
+                    sidebar.style.marginLeft = "0";
+                }
+            }
+        });
+
+        showPage("dashboard");
+    </script>
+    <!-- end of side bar javascript  -->
+
+
+
+    <script>
+        const statusFilter = document.querySelector(".status-filter");
+        const rows = document.querySelectorAll(".user-table tbody tr");
+
+        statusFilter.addEventListener("change", function () {
+            const selected = this.value.toLowerCase();
+
+            rows.forEach(row => {
+                const rowStatus = row.getAttribute("data-status");
+
+                if (selected === "all status") {
+                    row.style.display = "";
+                } else if (rowStatus === selected) {
+                    row.style.display = "";
+                } else {
+                    row.style.display = "none";
+                }
+            });
+        });
+    </script>
+    <!-- user management javascript -->
+
+
+
+    <!-- kyc javascript -->
+    <script>
+        const modal = document.getElementById("kycModal");
+
+        document.querySelectorAll(".view-kyc").forEach(btn => {
+            btn.addEventListener("click", e => {
+                e.preventDefault();
+
+                document.getElementById("m-userid").textContent = btn.dataset.userid;
+                document.getElementById("m-username").textContent = btn.dataset.username;
+                document.getElementById("m-email").textContent = btn.dataset.email;
+                document.getElementById("m-type").textContent = btn.dataset.type;
+                document.getElementById("m-bvn").textContent = btn.dataset.bvn;
+                document.getElementById("m-fullname").textContent = btn.dataset.fullname;
+                document.getElementById("m-dob").textContent = btn.dataset.dob;
+                document.getElementById("m-phone").textContent = btn.dataset.phone;
+                document.getElementById("m-submitted").textContent = btn.dataset.submitted;
+
+                modal.style.display = "flex";
+            });
+        });
+
+        document.querySelector(".close-modal").onclick = () => modal.style.display = "none";
+        modal.onclick = e => { if (e.target === modal) modal.style.display = "none"; };
+    </script>
+    <!-- end of kyc javavscript -->
+
+
+    <!-- gift card jabascript -->
+    <script>
+        function openGiftCardModal(id, name, email, type, number, pin, amount, date, image) {
+            mUserId.textContent = id;
+            mUsername.textContent = name;
+            mEmail.textContent = email;
+            mCardType.textContent = type;
+            mCardNumber.textContent = number;
+            mPin.textContent = pin;
+            mAmount.textContent = amount;
+            mSubmitted.textContent = date;
+            mImage.src = image;
+
+            giftcardModal.style.display = "flex";
+        }
+
+        function closeGiftCardModal() {
+            giftcardModal.style.display = "none";
+        }
+    </script>
+
+    <!-- end of gift card javascript -->
+
+
+
+    <!-- image  for header and profile ipage -->
+<script>
+/* ========= SHARED PROFILE IMAGE CONTROLLER ========= */
+
+const STORAGE_KEY = 'adminProfileImage';
+
+// Elements (top bar)
+const profileToggle = document.getElementById('profileToggle');
+const profilePreview = document.getElementById('profilePreview');
+
+// Elements (profile page)
+const profileImage = document.getElementById('profileImage');
+const imageUpload = document.getElementById('imageUpload');
+
+// Load saved image on page load
+const savedImage = localStorage.getItem(STORAGE_KEY);
+if (savedImage) {
+    applyProfileImage(savedImage);
+}
+
+// Apply image everywhere
+function applyProfileImage(src) {
+    // Top bar avatar
+    profileToggle.innerHTML = `<img src="${src}" alt="Profile">`;
+
+    // Dropdown preview
+    if (profilePreview) {
+        profilePreview.src = src;
+        profilePreview.style.display = 'block';
+    }
+
+    // Profile page avatar
+    if (profileImage) {
+        profileImage.src = src;
+    }
+}
+
+// Handle upload from PROFILE PAGE
+if (imageUpload) {
+    imageUpload.addEventListener('change', () => {
+        const file = imageUpload.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = () => {
+            localStorage.setItem(STORAGE_KEY, reader.result);
+            applyProfileImage(reader.result);
+        };
+        reader.readAsDataURL(file);
+    });
+}
+</script>
+
+
+
+
+    <!-- edit balance modal -->
+    <script>
+        let selectedUserCard = null;
+        let actionType = "add";
+
+        // Open modal and load user info
+        document.querySelectorAll(".edit-btn").forEach(cardBtn => {
+            cardBtn.addEventListener("click", () => {
+                selectedUserCard = cardBtn.closest(".balance-card");
+
+                document.getElementById("mName").innerText = selectedUserCard.querySelector("h3").innerText;
+                document.getElementById("mUserID").innerText = selectedUserCard.querySelector(".userid").innerText;
+                document.getElementById("mAvatar").src = selectedUserCard.querySelector("img").src;
+                document.getElementById("mBalance").innerText = selectedUserCard.querySelector("h2").innerText;
+
+                document.getElementById("mAmount").value = "";
+                document.getElementById("balanceModal").style.display = "flex";
+            });
+        });
+
+        // Close modal
+        function closeModal() {
+            document.getElementById("balanceModal").style.display = "none";
+        }
+
+        // Select add/subtract/set
+        function selectAction(evt, type) {
+            actionType = type;
+            document.querySelectorAll(".action").forEach(btn => btn.classList.remove("active"));
+            evt.target.classList.add("active");
+        }
+
+        // Update card balance
+        function updateBalance() {
+            let amount = parseFloat(document.getElementById("mAmount").value);
+            if (isNaN(amount)) return;
+
+            // Clean text: remove currency, commas, spaces
+            let currentText = selectedUserCard.querySelector("h2").innerText;
+            currentText = currentText.replace(/[^0-9.]/g, "");
+
+            let current = parseFloat(currentText);
+            if (isNaN(current)) current = 0;
+
+            if (actionType === "add") current += amount;
+            if (actionType === "subtract") current -= amount;
+            if (actionType === "set") current = amount;
+
+            selectedUserCard.querySelector("h2").innerText = "$" + current.toFixed(2);
+
+            document.getElementById("balanceModal").style.display = "none";
+        }
+    </script>
+
+
+
+<script>
+const notificationToggle = document.getElementById('notificationToggle');
+const notificationDropdown = document.getElementById('notificationDropdown');
+
+notificationToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    notificationDropdown.classList.toggle('active');
+});
+
+// Close on outside click
+document.addEventListener('click', () => {
+    notificationDropdown.classList.remove('active');
+});
+</script>
+
+
+    <script>
+        document.getElementById("imageUpload").addEventListener("change", function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = () => {
+                document.getElementById("profileImage").src = reader.result;
+            };
+            reader.readAsDataURL(file);
+        });
+    </script>
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>
